@@ -4,7 +4,6 @@ $(modules_dir):
 	mkdir -p $@
 
 .PHONY: mod
-clean_paths += goproxy/modules
 extraclean_paths += goproxy/repo_cache
 mod: goproxy/goproxy | $(modules_dir)
 	$< goproxy/repo_cache $(modules_dir)
