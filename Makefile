@@ -14,6 +14,12 @@
 # make clean        Clean up
 # make extraclean   Also delete goproxy cache
 
+SHELL := bash
+.SHELLFLAGS := -eu -o pipefail -c
+MAKEFLAGS += --no-builtin-rules
+.SUFFIXES:
+.DEFAULT_GOAL := all
+
 .PHONY: all
 all:
 
