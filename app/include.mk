@@ -8,7 +8,7 @@ app/config.go: private/config.go
 
 app: app/gsconfig.go
 clean_paths += app/gsconfig.go
-app/gsconfig.go: app/make_gsconfig.sh
+app/gsconfig.go: app/make_gsconfig.sh private/config.mk
 	sh $< $(files_bucket) >$@
 
 .PHONY: test-app
