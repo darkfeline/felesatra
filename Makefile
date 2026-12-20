@@ -49,7 +49,7 @@ localbuild: app
 
 .PHONY: remotebuild
 remotebuild: app
-	cd app && gcloud builds submit --tag $(container_image)
+	cd app && gcloud builds submit --project $(gcp_project) --tag $(container_image)
 
 .PHONY: upload
 upload:
@@ -66,8 +66,10 @@ deploy:
 .PHONY: remoteclean
 remoteclean:
 	gcloud container images list-tags $(container_image) \
-		--filter='-tags:*'  --format='get(digest)' --limit=50 \
-		| xargs -I% gcloud container images delete \
+		--project $(gcp_project) \
+		--filter='-tags:*' --format='get(digest)' --limit=50 \
+		| xargs -r -I% gcloud container images delete \
+		--project $(gcp_project) \
 		$(container_image)@% --quiet
 
 .PHONY: test
