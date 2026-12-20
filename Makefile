@@ -40,7 +40,6 @@ include private/include.mk
 include quartz/include.mk
 
 .PHONY: push
-.PHONY: quartz-copy
 push: all quartz-copy mod localbuild deploy remoteclean
 
 .PHONY: localbuild
