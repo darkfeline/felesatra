@@ -17,9 +17,9 @@
 .PHONY: all
 all:
 
-PYTHON := python3
-GO := go
-DOCKER := podman
+PYTHON ?= python3
+GO ?= go
+DOCKER ?= podman
 
 srvdir := app/srv
 clean_paths :=
